@@ -1,0 +1,86 @@
+<body class="bg-gray-100 text-gray-900">
+  <div class="flex h-screen">
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white shadow-md flex flex-col">
+      <div class="p-6 border-b">
+        <h1 class="text-xl font-bold text-blue-600">JPG → Excel</h1>
+        <p class="text-sm text-gray-500">OCR Converter</p>
+      </div>
+      <nav class="flex-1 p-4 space-y-3">
+        <a href="#" class="block py-2 px-3 rounded-lg hover:bg-gray-100 font-medium">Upload</a>
+        <a href="#" class="block py-2 px-3 rounded-lg hover:bg-gray-100 font-medium">Preview</a>
+        <a href="#" class="block py-2 px-3 rounded-lg hover:bg-gray-100 font-medium">Downloads</a>
+      </nav>
+      <footer class="p-4 text-xs text-gray-400 border-t">
+        Built by BimanthaPerera
+      </footer>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col">
+      <!-- Header -->
+      <header class="bg-white border-b shadow-sm p-4 flex justify-between items-center">
+        <h2 class="text-lg font-semibold">Dashboard</h2>
+        <div class="text-sm text-gray-500" id="statusMsg">Idle</div>
+      </header>
+
+      <!-- Main area -->
+      <main class="flex-1 p-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+        
+        <!-- Upload Section -->
+        <section class="bg-white shadow-md rounded-lg p-6">
+          <h3 class="text-base font-semibold mb-4">Upload File</h3>
+          <label id="dropzone" class="border-2 border-dashed rounded-lg p-10 flex flex-col items-center justify-center text-gray-500 cursor-pointer" for="fileInput">
+            <svg class="w-12 h-12 mb-3 text-blue-500" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04C2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM12 10l4 4h-3v4h-2v-4H8l4-4z"/>
+            </svg>
+            <span>Drag & Drop your file here</span>
+            <span class="text-xs text-gray-400">Supported: JPG, JPEG, PNG</span>
+          </label>
+          <input id="fileInput" type="file" accept="image/*" class="hidden" />
+
+          <div class="mt-4 flex gap-3">
+            <button id="convertBtn" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 flex items-center gap-2">
+              <span class="btn-text">Convert & Preview</span>
+              <span class="spinner hidden w-4 h-4 rounded-full border-2 border-white/30 border-t-white"></span>
+            </button>
+            <button id="clearBtn" class="border border-gray-300 text-gray-600 px-4 py-2 rounded-lg hover:bg-gray-100">Clear</button>
+          </div>
+
+          <div class="mt-4">
+            <label class="flex items-center gap-2 text-sm text-gray-600">
+              <input id="detectTable" type="checkbox" class="accent-blue-600" checked />
+              Attempt table structure detection
+            </label>
+          </div>
+        </section>
+
+        <!-- Preview Section -->
+        <section class="bg-white shadow-md rounded-lg p-6 flex flex-col">
+          <div class="flex justify-between items-center mb-3">
+            <div>
+              <h3 class="text-base font-semibold">Preview</h3>
+              <strong id="filename" class="text-sm text-gray-500">No file selected</strong>
+            </div>
+            <button id="downloadBtn" class="hidden bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700">Download Excel</button>
+          </div>
+
+          <div id="imagePreview" class="border rounded-lg flex items-center justify-center min-h-[200px] bg-gray-50 text-gray-400">
+            No image uploaded
+          </div>
+
+          <div id="tableWrap" class="mt-4 border rounded-lg overflow-auto max-h-[350px] text-sm">
+            <div class="p-4 text-gray-400">No preview yet</div>
+          </div>
+
+          <footer class="mt-auto pt-4 text-xs text-gray-400">
+            Tip: Click any cell to edit before downloading
+          </footer>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed right-5 bottom-5 py-3 px-4 rounded-lg text-white text-sm shadow-lg"></div>
+</body>
